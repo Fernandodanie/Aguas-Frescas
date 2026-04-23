@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clima Mundial - Dashboard Personal</title>
+    <!-- Importamos la fuente Inter desde Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Enlazamos nuestro CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Pantalla de inicio con formulario -->
+    <div id="welcome-screen" class="welcome-screen">
+        <div class="welcome-content">
+            <h1 class="welcome-title">¡Bienvenido!</h1>
+            <p class="welcome-subtitle">Por favor, ingresa tus datos para continuar</p>
+            <form id="user-form" class="welcome-form">
+                <div class="form-group">
+                    <label class="form-label" for="nombre">Nombre</label>
+                    <input type="text" id="nombre" class="input-field" placeholder="Tu nombre" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="apellido">Apellido</label>
+                    <input type="text" id="apellido" class="input-field" placeholder="Tu apellido" required>
+                </div>
+                <button type="submit" class="submit-btn">Continuar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Pantalla de transición -->
+    <div id="transition-screen" class="transition-screen hidden">
+        <div class="transition-content">
+            <div class="transition-circle"></div>
+            <div class="transition-circle"></div>
+            <div class="transition-circle"></div>
+            <div class="transition-text">Preparando tu experiencia...</div>
+            <div class="transition-progress">
+                <div class="transition-progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla principal del dashboard -->
+    <div id="main-dashboard" class="dashboard-container hidden">
+        <div class="container">
+            <header>
+                <div class="header-top">
+                    <div class="user-greeting">
+                        <h1>¡Hola, <span id="user-name" class="highlight"></span>!</h1>
+                        <p class="greeting-subtext">Es un placer tenerte aquí</p>
+                    </div>
+                    <div class="current-time-section">
+                        <div class="time-display">
+                            <span id="local-time" class="time-value">00:00:00</span>
+                            <span id="local-date" class="date-value"></span>
+                            <span id="timezone-label" class="timezone-badge">GMT-4 Yacuiba</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Sección de Filtros -->
+            <section class="filters-section glass">
+                <div class="filter-group">
+                    <label class="filter-label">
+                        <span class="filter-icon">🌎</span>
+                        País
+                    </label>
+                    <select id="country-select" class="filter-select">
+                        <option value="">Selecciona un país...</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">
+                        <span class="filter-icon">🏙️</span>
+                        Ciudad
+                    </label>
+                    <select id="city-select" class="filter-select" disabled>
+                        <option value="">Primero selecciona un país...</option>
+                    </select>
+                </div>
+                <button id="search-btn" class="search-btn" disabled>
+                    <span class="search-icon">🔍</span>
+                    Buscar Clima
+                </button>
+            </section>
+
+            <!-- Sección de Clima Actual -->
+            <section id="current-weather-section" class="weather-current-section glass hidden">
+                <div class="weather-current-header">
+                    <h2>Clima Actual</h2>
+                    <div class="location-info">
+                        <span class="location-icon">📍</span>
+                        <span id="current-location" class="location-text"></span>
+                    </div>
+                </div>
+
+                <div class="weather-current-content">
+                    <div class="weather-main">
+                        <div class="weather-icon-container">
+                            <span id="weather-main-icon" class="weather-main-icon"></span>
+                        </div>
+                        <div class="weather-temp-main">
+                            <span id="weather-main-temp" class="temp-value">--</span>
+                            <span class="temp-unit">°C</span>
+                        </div>
+                        <div class="weather-description">
+                            <span id="weather-main-desc" class="desc-text">--</span>
+                        </div>
+                    </div>
+
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <span class="detail-icon">💨</span>
+                            <span class="detail-label">Viento</span>
+                            <span id="weather-wind" class="detail-value">-- km/h</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">🧭</span>
+                            <span class="detail-label">Dirección</span>
+                            <span id="weather-wind-dir" class="detail-value">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">🌡️</span>
+                            <span class="detail-label">Sensación</span>
+                            <span id="weather-feels-like" class="detail-value">--°C</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">🕐</span>
+                            <span class="detail-label">Actualizado</span>
+                            <span id="weather-update-time" class="detail-value">--</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Pronóstico 7 Días -->
+            <section id="forecast-section" class="forecast-section glass hidden">
+                <h2>Pronóstico de 7 Días</h2>
+                <div class="forecast-grid" id="forecast-grid">
+                    <!-- Las tarjetas de pronóstico se generarán dinámicamente -->
+                </div>
+            </section>
+
+            <!-- Tarjeta: Reloj Digital -->
+            <section class="card glass">
+                <h2>Reloj Digital</h2>
+                <div class="card-content">
+                    <div class="clock-container">
+                        <span id="clock-time" class="clock-time">00:00:00</span>
+                        <span id="clock-date" class="clock-date"></span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Script para conectar el frontend con nuestro backend -->
+    <script>
+        // Elementos del DOM
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const transitionScreen = document.getElementById('transition-screen');
+        const mainDashboard = document.getElementById('main-dashboard');
+        const userForm = document.getElementById('user-form');
+        const userNameSpan = document.getElementById('user-name');
+        const countrySelect = document.getElementById('country-select');
+        const citySelect = document.getElementById('city-select');
+        const searchBtn = document.getElementById('search-btn');
+
+        // Nombres de países para mostrar
+        const countryNames = {
+            bolivia: '🇧🇴 Bolivia',
+            argentina: '🇦🇷 Argentina',
+            chile: '🇨🇱 Chile',
+            mexico: '🇲🇽 México',
+            espana: '🇪🇸 España'
+        };
+
+        // Variables globales
+        let citiesData = {};
+        let currentCityData = null;
+        let timezoneInterval = null;
+
+        // Verificar si ya hay datos guardados en localStorage
+        const savedName = localStorage.getItem('userName');
+        const savedSurname = localStorage.getItem('userSurname');
+
+        if (savedName && savedSurname) {
+            showDashboard(savedName, savedSurname);
+        }
+
+        // Manejar el envío del formulario
+        userForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const nombre = document.getElementById('nombre').value.trim();
+            const apellido = document.getElementById('apellido').value.trim();
+
+            if (nombre && apellido) {
+                localStorage.setItem('userName', nombre);
+                localStorage.setItem('userSurname', apellido);
+                startTransition(nombre, apellido);
+            }
+        });
+
+        function startTransition(nombre, apellido) {
+            welcomeScreen.classList.add('hidden');
+            transitionScreen.classList.remove('hidden');
+
+            setTimeout(() => {
+                transitionScreen.classList.add('hidden');
+                showDashboard(nombre, apellido);
+            }, 3000);
+        }
+
+        function showDashboard(nombre, apellido) {
+            userNameSpan.textContent = `${nombre} ${apellido}`;
+            mainDashboard.classList.remove('hidden');
+
+            // Iniciar reloj local (Yacuiba)
+            updateLocalClock();
+            setInterval(updateLocalClock, 1000);
+
+            // Cargar lista de países
+            loadCountries();
+
+            // Configurar event listeners
+            setupEventListeners();
+        }
+
+        function updateLocalClock() {
+            const now = new Date();
+
+            // Hora local (Yacuiba - GMT-4)
+            const options = {
+                timeZone: 'America/La_Paz',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+            };
+
+            const dateOptions = {
+                timeZone: 'America/La_Paz',
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            };
+
+            const timeString = now.toLocaleTimeString('es-ES', options);
+            const dateString = now.toLocaleDateString('es-ES', dateOptions);
+
+            document.getElementById('local-time').textContent = timeString;
+            document.getElementById('local-date').textContent = dateString.charAt(0).toUpperCase() + dateString.slice(1);
+        }
+
+        async function loadCountries() {
+            try {
+                const response = await fetch('/api/cities');
+                citiesData = await response.json();
+
+                // Llenar select de países
+                for (const [key, value] of Object.entries(countryNames)) {
+                    const option = document.createElement('option');
+                    option.value = key;
+                    option.textContent = value;
+                    countrySelect.appendChild(option);
+                }
+            } catch (error) {
+                console.error('Error cargando países:', error);
+            }
+        }
+
+        function setupEventListeners() {
+            // Cambio de país
+            countrySelect.addEventListener('change', function () {
+                const country = this.value;
+                if (country && citiesData[country]) {
+                    // Llenar select de ciudades
+                    citySelect.innerHTML = '<option value="">Selecciona una ciudad...</option>';
+                    for (const city of Object.keys(citiesData[country])) {
+                        const option = document.createElement('option');
+                        option.value = city;
+                        option.textContent = city;
+                        citySelect.appendChild(option);
+                    }
+                    citySelect.disabled = false;
+                    searchBtn.disabled = false;
+                } else {
+                    citySelect.innerHTML = '<option value="">Primero selecciona un país...</option>';
+                    citySelect.disabled = true;
+                    searchBtn.disabled = true;
+                }
+            });
+
+            // Botón de búsqueda
+            searchBtn.addEventListener('click', searchWeather);
+        }
+
+        async function searchWeather() {
+            const country = countrySelect.value;
+            const city = citySelect.value;
+
+            if (!country || !city) {
+                alert('Por favor selecciona un país y una ciudad');
+                return;
+            }
+
+            // Mostrar estado de carga
+            searchBtn.innerHTML = '<span class="loading-spinner"></span> Buscando...';
+            searchBtn.disabled = true;
+
+            try {
+                const response = await fetch(`/api/clima/${country}/${encodeURIComponent(city)}`);
+
+                if (!response.ok) {
+                    throw new Error('Error al obtener el clima');
+                }
+
+                currentCityData = await response.json();
+
+                // Mostrar clima actual
+                displayCurrentWeather(currentCityData);
+
+                // Mostrar pronóstico
+                displayForecast(currentCityData.pronostico);
+
+                // Actualizar zona horaria
+                updateTimezone(currentCityData.zonaHoraria);
+
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error al obtener el clima. Inténtalo de nuevo.');
+            } finally {
+                searchBtn.innerHTML = '<span class="search-icon">🔍</span> Buscar Clima';
+                searchBtn.disabled = false;
+            }
+        }
+
+        function displayCurrentWeather(data) {
+            const section = document.getElementById('current-weather-section');
+            section.classList.remove('hidden');
+
+            // Ubicación
+            document.getElementById('current-location').textContent = `${data.ciudad}, ${getCountryName(data.pais)}`;
+
+            // Ícono principal
+            document.getElementById('weather-main-icon').textContent = data.climaActual.icono;
+
+            // Temperatura
+            document.getElementById('weather-main-temp').textContent = Math.round(data.climaActual.temperatura);
+
+            // Descripción
+            document.getElementById('weather-main-desc').textContent = data.climaActual.descripcion;
+
+            // Detalles
+            document.getElementById('weather-wind').textContent = `${data.climaActual.velocidad_viento} km/h`;
+            document.getElementById('weather-wind-dir').textContent = `${data.climaActual.direccion_viento}°`;
+            document.getElementById('weather-feels-like').textContent = `${Math.round(data.climaActual.sensacion_termica)}°C`;
+
+            // Hora de actualización
+            const updateTime = new Date(data.climaActual.hora);
+            document.getElementById('weather-update-time').textContent = updateTime.toLocaleTimeString('es-ES', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function displayForecast(forecast) {
+            const section = document.getElementById('forecast-section');
+            const grid = document.getElementById('forecast-grid');
+            section.classList.remove('hidden');
+            grid.innerHTML = '';
+
+            forecast.forEach((day, index) => {
+                const card = document.createElement('div');
+                card.className = 'forecast-card';
+                card.style.animationDelay = `${index * 0.1}s`;
+
+                card.innerHTML = `
+                    <div class="forecast-date">${day.fecha}</div>
+                    <div class="forecast-icon">${day.icono}</div>
+                    <div class="forecast-desc">${day.descripcion}</div>
+                    <div class="forecast-temps">
+                        <span class="temp-max">${day.tempMax}°</span>
+                        <span class="temp-min">${day.tempMin}°</span>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        function getCountryName(countryKey) {
+            const names = {
+                bolivia: 'Bolivia',
+                argentina: 'Argentina',
+                chile: 'Chile',
+                mexico: 'México',
+                espana: 'España'
+            };
+            return names[countryKey] || countryKey;
+        }
+
+        function updateTimezone(timezone) {
+            // Actualizar etiqueta de zona horaria
+            const timezoneElement = document.getElementById('timezone-label');
+
+            // Calcular offset
+            const now = new Date();
+            const localTime = now.toLocaleString('en-US', { timeZone: timezone });
+            const utcTime = now.toLocaleString('en-US', { timeZone: 'UTC' });
+
+            const localDate = new Date(localTime);
+            const utcDate = new Date(utcTime);
+            const diff = (localDate - utcDate) / (1000 * 60 * 60);
+            const sign = diff >= 0 ? '+' : '';
+
+            timezoneElement.textContent = `GMT${sign}${diff} ${timezone.split('/')[1]?.replace('_', ' ') || ''}`;
+
+            // Actualizar hora local cada segundo
+            if (timezoneInterval) {
+                clearInterval(timezoneInterval);
+            }
+
+            function updateCityTime() {
+                const now = new Date();
+                const options = {
+                    timeZone: timezone,
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: true
+                };
+
+                const dateOptions = {
+                    timeZone: timezone,
+                    weekday: 'short',
+                    day: 'numeric',
+                    month: 'short'
+                };
+
+                document.getElementById('local-time').textContent = now.toLocaleTimeString('es-ES', options);
+                document.getElementById('local-date').textContent = now.toLocaleDateString('es-ES', dateOptions);
+            }
+
+            updateCityTime();
+            timezoneInterval = setInterval(updateCityTime, 1000);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,184 @@
+{
+  "weather_icons": [
+    {
+      "condition": "Sunny",
+      "key": "clear_day",
+      "icon": "sun",
+      "description": "Clear sky with bright sunshine"
+    },
+    {
+      "condition": "Clear Night",
+      "key": "clear_night",
+      "icon": "moon",
+      "description": "Clear sky at night with stars visible"
+    },
+    {
+      "condition": "Partly Cloudy",
+      "key": "partly_cloudy_day",
+      "icon": "cloud-sun",
+      "description": "Partly cloudy with some sunshine"
+    },
+    {
+      "condition": "Partly Cloudy Night",
+      "key": "partly_cloudy_night",
+      "icon": "cloud-moon",
+      "description": "Partly cloudy skies at night"
+    },
+    {
+      "condition": "Mostly Cloudy",
+      "key": "mostly_cloudy",
+      "icon": "clouds",
+      "description": "Mostly covered by clouds with little sun"
+    },
+    {
+      "condition": "Overcast",
+      "key": "overcast",
+      "icon": "cloud",
+      "description": "Fully covered gray sky"
+    },
+    {
+      "condition": "Light Rain",
+      "key": "light_rain",
+      "icon": "cloud-drizzle",
+      "description": "Light and intermittent rainfall"
+    },
+    {
+      "condition": "Rain",
+      "key": "rain",
+      "icon": "cloud-rain",
+      "description": "Steady moderate rainfall"
+    },
+    {
+      "condition": "Heavy Rain",
+      "key": "heavy_rain",
+      "icon": "cloud-rain-heavy",
+      "description": "Intense and continuous rainfall"
+    },
+    {
+      "condition": "Thunderstorm",
+      "key": "thunderstorm",
+      "icon": "cloud-lightning",
+      "description": "Storm with thunder and lightning"
+    },
+    {
+      "condition": "Thunderstorm with Rain",
+      "key": "thunderstorm_rain",
+      "icon": "cloud-lightning-rain",
+      "description": "Thunderstorm accompanied by heavy rain"
+    },
+    {
+      "condition": "Snow",
+      "key": "snow",
+      "icon": "snowflake",
+      "description": "Moderate snowfall"
+    },
+    {
+      "condition": "Light Snow",
+      "key": "light_snow",
+      "icon": "cloud-snow",
+      "description": "Light and gentle snowfall"
+    },
+    {
+      "condition": "Blizzard",
+      "key": "blizzard",
+      "icon": "wind-snow",
+      "description": "Heavy snow with strong winds and low visibility"
+    },
+    {
+      "condition": "Sleet",
+      "key": "sleet",
+      "icon": "cloud-sleet",
+      "description": "Mix of rain and snow"
+    },
+    {
+      "condition": "Hail",
+      "key": "hail",
+      "icon": "cloud-hail",
+      "description": "Falling ice pellets during a storm"
+    },
+    {
+      "condition": "Fog",
+      "key": "fog",
+      "icon": "fog",
+      "description": "Low visibility due to condensed water vapor"
+    },
+    {
+      "condition": "Dense Fog",
+      "key": "dense_fog",
+      "icon": "smog",
+      "description": "Very thick fog with near-zero visibility"
+    },
+    {
+      "condition": "Mist",
+      "key": "mist",
+      "icon": "water",
+      "description": "Thin water droplets reducing visibility slightly"
+    },
+    {
+      "condition": "Windy",
+      "key": "windy",
+      "icon": "wind",
+      "description": "Strong sustained winds"
+    },
+    {
+      "condition": "Tornado",
+      "key": "tornado",
+      "icon": "tornado",
+      "description": "Violent rotating column of air"
+    },
+    {
+      "condition": "Hurricane",
+      "key": "hurricane",
+      "icon": "hurricane",
+      "description": "Severe tropical cyclone with extreme winds"
+    },
+    {
+      "condition": "Drizzle",
+      "key": "drizzle",
+      "icon": "droplets",
+      "description": "Very light and fine rain"
+    },
+    {
+      "condition": "Freezing Rain",
+      "key": "freezing_rain",
+      "icon": "cloud-rain-ice",
+      "description": "Rain that freezes on contact with cold surfaces"
+    },
+    {
+      "condition": "Hot",
+      "key": "hot",
+      "icon": "thermometer-sun",
+      "description": "Extremely high temperatures"
+    },
+    {
+      "condition": "Cold",
+      "key": "cold",
+      "icon": "thermometer-snow",
+      "description": "Extremely low temperatures"
+    },
+    {
+      "condition": "Dust Storm",
+      "key": "dust_storm",
+      "icon": "dust",
+      "description": "Strong winds carrying sand and dust particles"
+    },
+    {
+      "condition": "Showers",
+      "key": "showers",
+      "icon": "cloud-sun-rain",
+      "description": "Brief periods of rain with sunny intervals"
+    },
+    {
+      "condition": "Haze",
+      "key": "haze",
+      "icon": "haze",
+      "description": "Atmospheric particles reducing clarity"
+    },
+    {
+      "condition": "Aurora",
+      "key": "aurora",
+      "icon": "rainbow",
+      "description": "Natural light display in polar skies"
+    }
+  ]
+}
